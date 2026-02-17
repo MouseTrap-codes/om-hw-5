@@ -1,0 +1,41 @@
+flowchart TD
+    A([Field Rep Submits\nWeekly Expense Report]) --> B{Randomly Assigned\nto Bot or Human?}
+
+    subgraph BOT ["AI BOT LANE"]
+        B -->|Bot| C[Bot Reviews\n30 Checks]
+        C --> D{Simple\nReport?}
+        D -->|Yes - PASS| E[Send to Manager]
+        D -->|No - Complex| F[Cannot Process\nTransfer to Human\nas REWORK #1]
+        D -->|Yes - REJECT\nerrors found| G[Distribute Rework\nto Human Agent]
+    end
+
+    subgraph HUMAN ["HUMAN AGENT LANE"]
+        B -->|Human| H[Human Reviews\n30 Checks]
+        H --> I{PASS?}
+        I -->|Yes| E
+        I -->|No - errors| J[Email Clarification\nto Field Rep]
+
+        F --> K[Human Reviews\nComplex Report\nFrom Scratch]
+        K --> L{Errors\nFound?}
+        L -->|Yes| M[Email Clarification\nto Field Rep]
+        L -->|No - PASS| E
+
+        G --> N[Human Reviews\nSimple Rework]
+        N --> O{PASS?}
+        O -->|Yes| E
+        O -->|No| J
+    end
+
+    J --> P([Field Rep Corrects\n& Resubmits])
+    M --> P
+    P -->|Resubmission\nprocessed by Human\nRework #2| E
+
+    subgraph APPROVAL ["APPROVAL LANE"]
+        E --> Q[Manager Approves]
+        Q --> R[Finance Reimburses]
+        R --> S([Field Rep Receives\nReimbursement])
+    end
+
+    style BOT fill:#fff3e0,stroke:#ff9800
+    style HUMAN fill:#e3f2fd,stroke:#2196f3
+    style APPROVAL fill:#e8f5e9,stroke:#4caf50

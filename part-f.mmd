@@ -1,0 +1,35 @@
+flowchart TD
+    A([Field Rep Submits\nWeekly Expense Report]) --> B
+
+    subgraph CLASSIFY ["CLASSIFIER"]
+        B{Simple or\nComplex Report?}
+    end
+
+    subgraph BOT ["AI BOT LANE — Simple Reports Only"]
+        B -->|Simple| C[Bot Reviews\n30 Rule-Based Checks]
+        C --> D{PASS?}
+        D -->|Yes| G[Send to Manager]
+        D -->|No - errors| E[Email Clarification\nto Field Rep]
+        E --> F([Field Rep Corrects\n& Resubmits])
+        F --> C
+    end
+
+    subgraph HUMAN ["HUMAN AGENT LANE — Complex Reports Only"]
+        B -->|Complex| H[Human Reviews All 30 Checks\nincl. Complex Decisions]
+        H --> I{PASS?}
+        I -->|Yes| G
+        I -->|No - errors| J[Email Clarification\nto Field Rep]
+        J --> K([Field Rep Corrects\n& Resubmits])
+        K --> H
+    end
+
+    subgraph APPROVAL ["APPROVAL LANE"]
+        G --> L[Manager Approves]
+        L --> M[Finance Reimburses]
+        M --> N([Field Rep Receives\nReimbursement])
+    end
+
+    style CLASSIFY fill:#f3e5f5,stroke:#9c27b0
+    style BOT fill:#fff3e0,stroke:#ff9800
+    style HUMAN fill:#e3f2fd,stroke:#2196f3
+    style APPROVAL fill:#e8f5e9,stroke:#4caf50
